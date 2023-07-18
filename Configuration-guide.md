@@ -75,3 +75,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     }
 }
 ```
+
+<div class="footer">
+test
+</div>
