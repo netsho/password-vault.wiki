@@ -2,7 +2,7 @@ This wiki page outlines various configurations that can be applied to the applic
 
 ## Connection to PostgreSQL database without SSL certificates
 ### Static Connection
-To enable setting the connection string once and for all (in case you only have one account in the database), open the configuration file of the application ``App.config``,
+To enable setting the connection string once and for all (in case you only have one account in the database), open the configuration file of the application, ``App.config``,
 locate the connection string with the name ``ConnectionDb``.
 Update the attribute ``connectionString`` by adding the [parameters](https://www.npgsql.org/doc/connection-string-parameters.html) ``username`` and ``password``. 
 The connection string would look like this : 
@@ -12,7 +12,7 @@ The connection string would look like this :
 ```
 
 Delete ``LoginDataForm.cs``. 
-In ``LoginForm.cs`` and ``SignUpForm.cs``, remove this line from ``BtnLogin_Click`` and ``BtnSign_Click`` and the ``if`` condition that it follows:
+In ``LoginForm.cs`` and ``SignUpForm.cs``, remove this line from ``BtnLogin_Click`` and ``BtnSign_Click`` and the ``if`` condition that it follows :
 
 ```cs
 var dialogResult = new LoginDataForm(txtBoxUser.Text).ShowDialog();
@@ -24,14 +24,14 @@ if(dialogResult == DialogResult.OK )
 In case you have multiple accounts in the database, we'll go through the same process as before. 
 Copy the function ``AddLoginDataConfig()`` from ``LoginDataForm.cs`` somewhere.
 Delete the file ``LoginDataForm.cs``.
-In ``LoginForm.cs`` and ``SignUpForm.cs``, remove this line from ``BtnLogin_Click`` and ``BtnSign_Click`` and the ``if`` condition that it follows:
+In ``LoginForm.cs`` and ``SignUpForm.cs``, remove this line from ``BtnLogin_Click`` and ``BtnSign_Click`` and the ``if`` condition that it follows :
 
 ```cs
 var dialogResult = new LoginDataForm(txtBoxUser.Text).ShowDialog();
 if(dialogResult == DialogResult.OK )
 ```
 
-After that, create a class to paste the copied function or just paste it in both forms, whatever you like.
+After that, create a class to paste the copied function into, or just paste it in both forms, whatever you like.
 Update the function by removing those lines :
 
 ```cs
@@ -41,7 +41,7 @@ connectionString += "ssl certificate=" + txtBoxCertificate.Text + ";";
 connectionString += "ssl key=" + txtBoxKey.Text + ";";
 ```
 
-Update the ``username`` field in this line ``connectionString += "username=" + username + ";";`` to ``txtBoxUser.Text`` which is the textbox of the username.
+Update the ``username`` field in this line ``connectionString += "username=" + username + ";";`` to ``txtBoxUser.Text``, which is the textbox of the username.
 Below the same line, add this code : 
 
 ```cs
@@ -50,10 +50,10 @@ connectionString += "password=" + txtBoxPwd.Text + ";";
 
 ## Changing the database
 
-As an exemple, we'll change the database to SQL server.
+As an example, we'll change the database to SQL Server.
 Download the [NuGet package for SQL Server](https://learn.microsoft.com/en-us/ef/core/get-started/overview/install).  
 
-Open the configuration file of the application ``App.config``, 
+Open the configuration file of the application, ``App.config``, 
 locate the connection string ``ConnectionDb`` and update the parameter [providerName](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/connection-string-syntax) to ``System.Data.SqlClient`` :
 
 ```cs
@@ -75,7 +75,3 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     }
 }
 ```
-
-<div class="footer">
-test
-</div>
