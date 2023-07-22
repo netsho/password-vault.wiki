@@ -79,7 +79,7 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 ## Connection to HashiCorp Vault using another method than AppRole
 
 The connection to Vault, with the ``AppRole`` method, is made using the NuGet library ``VaultSharp``.
-If you want to use another connection method to vault, please refer to the [official documentation](https://rajanadar.github.io/VaultSharp/).
+If you want to use another connection method to Vault, using tokens for example, please refer to the [official documentation](https://rajanadar.github.io/VaultSharp/).
 
 ------
 1. https://www.npgsql.org/doc/connection-string-parameters.html
