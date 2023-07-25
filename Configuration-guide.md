@@ -4,7 +4,7 @@ This wiki page outlines various configurations that can be applied to the applic
 ### Static Connection
 To enable setting the connection string once and for all (in case you only have one account in the database), open the configuration file of the application, ``App.config``,
 locate the connection string with the name ``ConnectionDb``.
-Update the attribute ``connectionString`` by adding the [parameters](https://www.npgsql.org/doc/connection-string-parameters.html) ``username`` and ``password``. 
+Update the attribute ``connectionString`` by removing the [parameter](https://www.npgsql.org/doc/connection-string-parameters.html) ``ssl mode``, and then adding the parameter ``password``. 
 The connection string would look like this : 
 
 ```cs
@@ -32,20 +32,18 @@ if(dialogResult == DialogResult.OK )
 ```
 
 After that, create a class to paste the copied function into, or just paste it in both forms, whatever you like.
-Update the function by removing those lines :
+Update the function by replacing those lines :
 
 ```cs
-connectionString += "ssl mode=verifyfull;";
-connectionString += "root certificate=" + txtBoxCA.Text + ";";
-connectionString += "ssl certificate=" + txtBoxCertificate.Text + ";";
-connectionString += "ssl key=" + txtBoxKey.Text + ";";
+connectionString = UpdateConnectionStringParameter(connectionString, "root certificate", txtBoxCA.Text);
+connectionString = UpdateConnectionStringParameter(connectionString, "ssl certificate", txtBoxCertificate.Text);
+connectionString = UpdateConnectionStringParameter(connectionString, "ssl key", txtBoxKey.Text);
 ```
 
-Update the ``username`` field in this line ``connectionString += "username=" + username + ";";`` to ``txtBoxUser.Text``, which is the textbox of the username.
-Below the same line, add this code : 
+with this line of code : 
 
 ```cs
-connectionString += "password=" + txtBoxPwd.Text + ";";
+connectionString = UpdateConnectionStringParameter(connectionString, "password", txtBoxPwd.Text);
 ```
 
 ## Changing the database
@@ -80,6 +78,10 @@ protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 
 The connection to Vault, with the ``AppRole`` method, is made using the NuGet library ``VaultSharp``.
 If you want to use another connection method to Vault, using tokens for example, please refer to the [official documentation](https://rajanadar.github.io/VaultSharp/).
+
+## Changing the secret manager Hashicorp Vault
+
+If Vault should be changed to another secret manager (AWS, Google...), the VaultController.cs should be updated by re-implementing the CRUD methods for creating, reading, updating, and deleting encryption keys in the new secret manager. For better visibility, do not forget to change the function names accordingly.
 
 ------
 1. https://www.npgsql.org/doc/connection-string-parameters.html
