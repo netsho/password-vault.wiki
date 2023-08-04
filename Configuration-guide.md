@@ -83,8 +83,15 @@ If you want to use another connection method to Vault, using tokens for example,
 
 If Vault should be changed to another secret manager (AWS, Google...), the VaultController.cs should be updated by re-implementing the CRUD methods for creating, reading, updating, and deleting encryption keys in the new secret manager. For better visibility, do not forget to change the function names accordingly.
 
+## Adding more icons
+
+The application's icons used in the password vault are located in `Resources/AppIcons`. They are downloaded from [Fluency](https://icons8.com/icons/fluency).
+If more icons are needed, they can either be downloaded from the same website or another one and placed in the same folder as others.
+The icons must be `png` format, with a size of `48x48` pixels, and they must be renamed to match the application name if they don't already contain it.
+
 ------
 1. https://www.npgsql.org/doc/connection-string-parameters.html
 2. https://learn.microsoft.com/en-us/ef/core/get-started/overview/install
 3. https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/connection-string-syntax
 4. https://rajanadar.github.io/VaultSharp/
+5. https://icons8.com/icons/fluency
